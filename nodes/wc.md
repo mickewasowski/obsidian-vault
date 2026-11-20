@@ -76,8 +76,13 @@ EOF
 [x] 1. count the total number of lines in employees.txt
 ```bash
 wc -l employees.txt
+<<<<<<< HEAD
 wc employees.txt
 ```
+=======
+```
+
+>>>>>>> 877886a8c3d497b7f1cd03feef3865aabc3369d4
 [x] 2. count the total number of words
 ```bash
 wc -w employees.txt
@@ -91,6 +96,10 @@ wc -L employees.txt
 [x] 4. count how many employees are Developers using awk and wc
 ```bash
 awk '$3 == "Developer"' employees.txt | wc -l
+<<<<<<< HEAD
+=======
+
+>>>>>>> 877886a8c3d497b7f1cd03feef3865aabc3369d4
 ```
 
 [x] 5. find the number of bytes in the file
@@ -100,7 +109,11 @@ wc -c employees.txt
 
 [x] 6. count the number of lines without using wc's default output format
 ```bash
+<<<<<<< HEAD
 wc -l employees.txt
+=======
+wc employees.txt
+>>>>>>> 877886a8c3d497b7f1cd03feef3865aabc3369d4
 ```
 
 [x] 7. count how many employees are Managers
@@ -115,6 +128,7 @@ awk '$2 < 30' employees.txt | wc -l
 
 [x] 9. count how many employees have the word `Designer` in their line
 ```bash
+<<<<<<< HEAD
 grep 'Designer' employees.txt | wc -l
 ```
 
