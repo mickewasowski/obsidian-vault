@@ -1,8 +1,3 @@
----
-aliases:
-context:
-- "[[Containerization]]"
----
 
 # Docker
 
@@ -44,15 +39,70 @@ docker run -p 3000:3000 my-app
 
 ### Installing Docker on linux
 
-> if `docker ps` command gives you permission error do the following:
 ```bash
-// add your user to the docker group
-sudo usermod -aG docker $USER
+# install required dependencies
+sudo apt update
+sudo apt install ca-certificates curl
 
-// reload group membership by either closing the terminal, logging out of ubuntu and logging back in
-// or run the below command to apply imediately (temporary shell)
+# add Docker's official GPG key
+sudo install -m 0755 -d /etc/apt/keyrings
+
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+  -o /etc/apt/keyrings/docker.asc
+
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+
+# add Docker repo
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+# install Docker engine and Docker compose
+sudo apt update
+
+sudo apt install docker-ce docker-ce-cli containerd.io \
+  docker-buildx-plugin docker-compose-plugin
+
+
+# start docker service and configure it to start automatically on boot
+sudo systemctl enable --now docker
+
+# check if its running
+sudo systemctl status docker
+
+
+# run docker without sudo
+sudo usermod -aG docker $USER
 newgrp docker
 
-// verify socker permission
+
+# check installation
+docker --version
+docker compose version
+
+
+# run an actual application
+docker run -d --name nginx -p 127.0.0.1:8080:80 nginx
+```
+
+
+
+
+
+
+
+
+
+
+
+> if `docker ps` command gives you permission error do the following:
+```bash
+# add your user to the docker group
+sudo usermod -aG docker $USER
+
+# reload group membership by either closing the terminal, logging out of ubuntu and logging back in
+# or run the below command to apply immediately (temporary shell)
+newgrp docker
+
+# verify socket permission
 ls -l /var/run/docker.sock
 ```
